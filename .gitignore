@@ -1,0 +1,6 @@
+.env
+.junie
+.idea
+.venv
+__pycache__
+*.egg-info/

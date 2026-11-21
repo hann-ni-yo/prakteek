@@ -1,0 +1,10 @@
+name: Test with Pytest
+
+on: [ push, pull_request ]
+
+jobs:
+  test:
+    uses: ./.github/workflows/common.yml
+    with:
+      run_command_name: Pytest
+      run_command: uv run python -m pytest
