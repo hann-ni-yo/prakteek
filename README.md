@@ -17,5 +17,5 @@ uv sync --all-extras --dev
 uv run python -m pytest
 
 # Lint(Check)/Format
-uv run ruff --check --diff . && uv run ruff check .
+uv run ruff format --check --diff . && uv run ruff check .
 ```
