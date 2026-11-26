@@ -15,6 +15,7 @@ class PrakteekRule:
     name: str
     description: str
     tags: list[PrakteekTag] = field(default_factory=list)
+    depends_on: list[str] = field(default_factory=list)
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -26,6 +27,7 @@ class FrontMatterReader:
                 name=cast(str, post["name"]),
                 description=cast(str, post["description"]),
                 tags=self._parse_tags(cast(list[str], post["tags"])),
+                depends_on=cast(list[str], post.get("depends_on") or [])
             )
 
     @staticmethod
