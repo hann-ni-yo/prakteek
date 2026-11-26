@@ -1,0 +1,10 @@
+name: Typecheck
+
+on: [ push, pull_request ]
+
+jobs:
+  test:
+    uses: ./.github/workflows/common.yml
+    with:
+      run_command_name: Ty
+      run_command: uvx ty check
