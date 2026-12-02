@@ -3,6 +3,10 @@ from typing import cast
 
 import frontmatter
 
+from util.log import Log
+
+log = Log(__name__)
+
 
 @dataclass(frozen=True, kw_only=True)
 class PrakteekTag:
@@ -21,6 +25,7 @@ class PrakteekRule:
 @dataclass(frozen=True, kw_only=True)
 class FrontMatterReader:
     def read_file(self, path: str) -> PrakteekRule:
+        log.trace(f"Reading prakteek rule from {path}...")
         with open(path) as f:
             post = frontmatter.loads(f.read())
             return PrakteekRule(
