@@ -11,7 +11,7 @@ uv venv
 uv python install
 
 # Install the dependencies
-uv sync --all-extras --dev
+uv sync --locked
 ```
 
 ## Testing
@@ -27,6 +27,7 @@ uv run ruff format . && uv run ruff check .
 ```
 
 ## Typecheck
+
 ```shell
 uvx ty check
 ```
