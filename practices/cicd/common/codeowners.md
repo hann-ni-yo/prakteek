@@ -4,6 +4,7 @@ description: A repo should have codeowners defined
 tags:
     - domain:cicd
     - type:codeowners
-    - concern:security
+    - concern:consistency
+    - concern:ownership
     - concern:best-practices
 ---
