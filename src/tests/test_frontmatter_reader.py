@@ -7,7 +7,7 @@ from frontmatter_reader import FrontMatterReader, PrakteekTag
 
 @pytest.fixture
 def practices_dir() -> str:
-    return f"{Path(__file__).resolve().parent.parent.parent!s}/practices"
+    return f"{Path(__file__).resolve().parent.parent.parent}/practices"
 
 
 @pytest.fixture
