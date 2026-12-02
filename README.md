@@ -12,10 +12,23 @@ uv python install
 
 # Install the dependencies
 uv sync --all-extras --dev
+```
 
+## Testing
+
+```shell
 # Run tests
 uv run python -m pytest
+```
 
+## Linting
+```shell
 # Lint(Check)/Format
-uv run ruff format --check --diff . && uv run ruff check .
+uv run ruff format . && uv run ruff check .
+```
+
+## Typecheck
+```shell
+# Typecheck
+uvx ty check
 ```
