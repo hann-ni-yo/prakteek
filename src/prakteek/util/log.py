@@ -28,7 +28,7 @@ class Log:
     def info(self, message, *args, **kwargs) -> None:
         self.logger.info(message, *args, **kwargs)
 
-    def warn(self, message, *args, **kwargs) -> None:
+    def warning(self, message, *args, **kwargs) -> None:
         self.logger.warning(message, *args, **kwargs)
 
     def error(self, message, *args, **kwargs) -> None:
