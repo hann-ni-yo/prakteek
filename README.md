@@ -2,7 +2,10 @@
 This app is a simple cli that lists best software engineering practices
 
 ## Prerequisites
-1. Make sure you have [uv](https://github.com/astral-sh/uv) installed.
+1. Make sure you have installed:
+- [uv](https://github.com/astral-sh/uv)  
+- [dagger-cli](https://docs.dagger.io/getting-started/install/) 
+
 2. Run this script:
 ```shell
 uv venv
@@ -30,4 +33,10 @@ uv run ruff format . && uv run ruff check .
 
 ```shell
 uvx ty check
+```
+
+## Example dagger runs
+```shell
+dagger generate -y
+dagger call prakteek read-rule --directory=practices/cicd/common/license
 ```

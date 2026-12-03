@@ -3,7 +3,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from src.util.log import Log
+from prakteek.util.log import Log
 
 
 @pytest.fixture(autouse=True)
@@ -35,7 +35,7 @@ def test_get_log_level(monkeypatch: pytest.MonkeyPatch, level: str, expected_lev
         ("trace", "log", (logging.DEBUG - 5, "message")),
         ("debug", "debug", ("message",)),
         ("info", "info", ("message",)),
-        ("warn", "warning", ("message",)),
+        ("warning", "warning", ("message",)),
         ("error", "error", ("message",)),
     ],
 )
