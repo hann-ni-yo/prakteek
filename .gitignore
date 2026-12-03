@@ -1,6 +1,7 @@
 .env
-.junie
 .idea
+.junie
+.ruff_cache
 .venv
 __pycache__
 *.egg-info/
