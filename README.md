@@ -21,18 +21,38 @@ uv sync --locked
 
 ```shell
 uv run python -m pytest
+
+# dagger equivalent
+dagger check --pytest
 ```
 
-## Linting
+## Linting and formatting
+
+### Check without modifying
 
 ```shell
-uv run ruff format . && uv run ruff check .
+uv run ruff check . && uv run ruff format --check --diff .
+
+# dagger equivalent
+dagger check --ruff
+```
+
+### Fix lint/format
+ 
+```shell
+uv run ruff check --fix . && uv run ruff format . 
+
+# dagger equivalent
+dagger call ruff projects fix -y && dagger generate --ruff -y
 ```
 
 ## Typecheck
 
 ```shell
-uvx ty check
+uv run ty check
+
+# dagger equivalent
+dagger check --ty
 ```
 
 ## Example dagger runs

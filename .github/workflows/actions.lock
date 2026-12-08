@@ -3,25 +3,28 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
-    '.github/workflows/common.yml':
+    '.github/workflows/lint.yml':
         - 'actions/checkout@v7.0.1'
-        - 'astral-sh/setup-uv@v10.3.3'
-    '.github/workflows/lint.yml': []
+        - 'dagger/dagger-for-github@v8.4.1'
     '.github/workflows/renovate.yml':
         - 'renovatebot/github-action@v46.3.15'
-    '.github/workflows/test.yml': []
-    '.github/workflows/typecheck.yml': []
+    '.github/workflows/test.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'dagger/dagger-for-github@v8.4.1'
+    '.github/workflows/typecheck.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'dagger/dagger-for-github@v8.4.1'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'astral-sh/setup-uv@v10.3.3':
-        ref: 'v10.3.3'
-        commit: 'sha1-68559e99cc807c1eb7e9238fd43a15bba460eec2'
-        owner_id: 115962839
-        repo_id: 846733598
+    'dagger/dagger-for-github@v8.4.1':
+        ref: 'v8.4.1'
+        commit: 'sha1-27b130bf0f79a7f6fbbbe0fbca6760dc9bb40a77'
+        owner_id: 78824383
+        repo_id: 371705885
     'renovatebot/github-action@v46.3.15':
         ref: 'v46.3.15'
         commit: 'sha1-ebcbb513d07ead4d9c0c2139064301db05e84a3e'
