@@ -4,7 +4,13 @@ on: [ push, pull_request ]
 
 jobs:
   lint:
-    uses: ./.github/workflows/common.yml
-    with:
-      run_command_name: Ruff format & check
-      run_command: uv run ruff format --check --diff . && uv run ruff check .
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Lint and Format
+        uses: dagger/dagger-for-github@v8.4.1
+        with:
+          version: "1.0.0-beta.31"
+          verb: "check"
+          args: "--ruff"

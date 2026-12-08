@@ -126,7 +126,7 @@ class PrakteekRuleExecutor:
         if metadata.get("rule_type") != "disk" or not rule_path:
             return None
 
-        executor_path = Path(rule_path).parent / "main.py"
+        executor_path = Path(rule_path).parents[1] / "main.py"
         if not executor_path.is_file():
             return None
 
