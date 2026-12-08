@@ -13,4 +13,4 @@ dev = [
 ]
 
 [tool.uv.sources]
-prakteek = { path = "../../../../", editable = true }
+prakteek = { workspace = true }
