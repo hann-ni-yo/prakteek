@@ -1,8 +1,9 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-from prakteek.frontmatter_reader import FrontMatterReader, PrakteekRule
+from prakteek import FrontmatterClient
 from prakteek.prakteek_rule_executor import PrakteekRuleExecutionResult, run_prakteek_rule_executor
+from prakteek.util.frontmatter_client import PrakteekRule
 from prakteek.util.log import Log
 
 log = Log(__name__)
@@ -19,5 +20,5 @@ class PrakteekCodeownersRuleExecutor:
 
 if __name__ == "__main__":
     rule_path = str(Path(__file__).resolve().parent / ".prakteek/prakteek.md")
-    prakteek_rule = FrontMatterReader().read_file(path=str(rule_path))
+    prakteek_rule = FrontmatterClient().read_file(path=str(rule_path))
     run_prakteek_rule_executor(executor=PrakteekCodeownersRuleExecutor(prakteek_rule=prakteek_rule))

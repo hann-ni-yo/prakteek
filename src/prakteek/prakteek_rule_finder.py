@@ -3,7 +3,7 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Protocol
 
-from prakteek.frontmatter_reader import FrontMatterReader, PrakteekRule
+from prakteek.util.frontmatter_client import FrontmatterClient, PrakteekRule
 from prakteek.util.log import Log
 
 log = Log(__name__)
@@ -20,7 +20,7 @@ class IgnoredDirectories(StrEnum):
 
 @dataclass(frozen=True, kw_only=True)
 class PrakteekRuleDiskFinder:
-    frontmatter_reader: FrontMatterReader
+    frontmatter_client: FrontmatterClient
 
     def find_prakteek_rules(self, location: str) -> list[PrakteekRule]:
         log.trace(f"Looking for prakteek rules in {location}...")
@@ -31,5 +31,5 @@ class PrakteekRuleDiskFinder:
                 continue
             if any(part in IgnoredDirectories for part in p.relative_to(root).parts):
                 continue
-            rules.append(self.frontmatter_reader.read_file(path=str(p.resolve())))
+            rules.append(self.frontmatter_client.read_file(path=str(p.resolve())))
         return rules

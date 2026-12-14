@@ -8,7 +8,7 @@ type ModuleTypes {
           function("container", typeDef.withObject("Container"))
         )
         .withFunction(
-          function("read_rule", typeDef.withKind(TypeDefKind.STRING_KIND))
+          function("validate_rule", typeDef.withKind(TypeDefKind.STRING_KIND))
             .withArg("directory", typeDef.withKind(TypeDefKind.STRING_KIND))
         )
         .withConstructor(

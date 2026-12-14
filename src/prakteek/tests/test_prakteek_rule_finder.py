@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from prakteek.frontmatter_reader import FrontMatterReader
 from prakteek.prakteek_rule_finder import PrakteekRuleDiskFinder, PrakteekRuleFinder
+from prakteek.util.frontmatter_client import FrontmatterClient
 
 
 @pytest.fixture
@@ -12,13 +12,13 @@ def practices_dir() -> str:
 
 
 @pytest.fixture
-def frontmatter_reader() -> FrontMatterReader:
-    return FrontMatterReader()
+def frontmatter_client() -> FrontmatterClient:
+    return FrontmatterClient()
 
 
 @pytest.fixture
-def prakteek_rule_finder(frontmatter_reader: FrontMatterReader) -> PrakteekRuleFinder:
-    return PrakteekRuleDiskFinder(frontmatter_reader=frontmatter_reader)
+def prakteek_rule_finder(frontmatter_client: FrontmatterClient) -> PrakteekRuleFinder:
+    return PrakteekRuleDiskFinder(frontmatter_client=frontmatter_client)
 
 
 def test_find_prakteek_rules(prakteek_rule_finder: PrakteekRuleFinder, practices_dir: str) -> None:
