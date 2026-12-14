@@ -2,12 +2,13 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict, dataclass
-from pathlib import PurePosixPath
+from pathlib import Path
 
 from dagger import function, object_type
 from dagger_clients.core import Container, Directory, Workspace, core
 
-from prakteek.frontmatter_reader import FrontMatterReader
+from prakteek.util.frontmatter_client import FrontmatterClient
+from prakteek.util.prakteek_validator import PrakteekValidator
 
 
 @object_type
@@ -39,8 +40,7 @@ class Prakteek:
         return core().container().from_(self.base_image_address).with_directory("/src", self.source).with_workdir("/src")
 
     @function
-    async def read_rule(self, directory: str) -> str:
-        rule_path = (PurePosixPath(directory) / ".prakteek/prakteek.md").as_posix()
-        rule_contents = await self.source.file(rule_path).contents()
-        rule = FrontMatterReader().read_content(rule_contents, path=rule_path)
+    async def validate_rule(self, directory: str) -> str:
+        validator = PrakteekValidator(frontmatter_client=FrontmatterClient())
+        rule = validator.validate(path=Path(directory.lstrip("/")))
         return json.dumps(asdict(rule))
