@@ -15,6 +15,6 @@ jobs:
       - name: Test
         uses: dagger/dagger-for-github@v8.4.1
         with:
-          version: "1.0.0-beta.31"
+          version: "1.0.0-beta.32"
           verb: "check"
           args: "--pytest -q"

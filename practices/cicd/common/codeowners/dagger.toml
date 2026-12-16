@@ -1,0 +1,28 @@
+[modules.python-sdk]
+source = "github.com/dagger/python-sdk"
+
+[sdks.python]
+module = "python-sdk"
+
+[sdks.python.scopes."."]
+is-module = true
+name = "com-nyo-prakteek-cicd-common-codeowners"
+clients = ["../../../.."]
+
+[modules.pytest]
+source = "dagger.io/python/pytest"
+
+[modules.pytest.settings]
+base = "ghcr.io/astral-sh/uv:python3.15-trixie-slim"
+
+[modules.ruff]
+source = "dagger.io/python/ruff"
+
+[modules.ty]
+source = "dagger.io/python/ty"
+
+[modules.ty.settings]
+base = "ghcr.io/astral-sh/uv:python3.15-trixie-slim"
+
+[modules.com-nyo-prakteek-cicd-common-codeowners]
+source = "."

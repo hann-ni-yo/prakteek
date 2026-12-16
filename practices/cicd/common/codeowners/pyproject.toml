@@ -1,16 +1,27 @@
 [project]
-name = "prakteek-codeowners-practice"
+name = "com-nyo-prakteek-cicd-common-codeowners"
 version = "0.1.0"
-requires-python = "==3.15.2"
 dependencies = [
-    "prakteek",
+    "dagger-io==1.0.0-beta.32",
+    "dagger-clients-core==1.0.0-beta.32",
+"dagger-clients-prakteek",
 ]
+requires-python = "==3.15.2"
 
 [dependency-groups]
 dev = [
     "ruff==0.17.7",
+    "ty==1.4.0",
     "pytest==9.2.0",
+    "opentelemetry-sdk==1.39.1", # TODO FIX when dagger pytest bumps its opentelemetry
 ]
 
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.uv.workspace]
+members = ["clients/prakteek"]
+
 [tool.uv.sources]
-prakteek = { workspace = true }
+dagger-clients-prakteek = { workspace = true }
