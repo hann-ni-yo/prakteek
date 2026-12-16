@@ -1,0 +1,5 @@
+name = "com-nyo-prakteek-cicd-common-codeowners"
+
+[entrypoint]
+kind = "dang"
+source = "./sdk/entrypoint"
