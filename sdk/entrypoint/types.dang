@@ -15,11 +15,7 @@ type ModuleTypes {
             .withArg("rule", typeDef.withObject("PrakteekRule"))
         )
         .withFunction(
-          function("required_file_exists", typeDef.withOptional(true).withObject("File"))
-            .withArg("file_path", typeDef.withKind(TypeDefKind.STRING_KIND))
-        )
-        .withFunction(
-          function("validate_rule", typeDef.withObject("PrakteekRule"))
+          function("get_rule", typeDef.withObject("PrakteekRule"))
             .withArg("directory", typeDef.withOptional(true).withObject("Directory").withOptional(true), defaultValue: ("null" :: Dagger.JSON!))
         )
         .withConstructor(
