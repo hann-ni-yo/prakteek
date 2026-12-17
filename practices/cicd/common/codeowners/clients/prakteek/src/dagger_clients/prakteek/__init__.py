@@ -48,6 +48,15 @@ class Prakteek(_Type):
         _ctx = self._select("getManagedFiles", _args)
         return await _ctx.execute_object_list(File)
 
+    def get_rule(self, *, directory: Directory | None = None,) -> "PrakteekRule":
+        if not (directory is None or isinstance(directory, Directory)):
+            raise _type_error("Prakteek.get_rule", "directory", directory, "Directory | None")
+        _args = [
+            _Arg("directory", directory, None),
+        ]
+        _ctx = self._select("getRule", _args)
+        return PrakteekRule(_ctx)
+
     async def id(self) -> str:
         """A unique identifier for this Prakteek.
 
@@ -75,24 +84,6 @@ class Prakteek(_Type):
         _args: list[_Arg] = []
         _ctx = self._select("id", _args)
         return await _ctx.execute(str)
-
-    def required_file_exists(self, file_path: str) -> File:
-        if not (isinstance(file_path, str)):
-            raise _type_error("Prakteek.required_file_exists", "file_path", file_path, "str")
-        _args = [
-            _Arg("filePath", file_path),
-        ]
-        _ctx = self._select("requiredFileExists", _args)
-        return File(_ctx)
-
-    def validate_rule(self, *, directory: Directory | None = None,) -> "PrakteekRule":
-        if not (directory is None or isinstance(directory, Directory)):
-            raise _type_error("Prakteek.validate_rule", "directory", directory, "Directory | None")
-        _args = [
-            _Arg("directory", directory, None),
-        ]
-        _ctx = self._select("validateRule", _args)
-        return PrakteekRule(_ctx)
 
 
 class PrakteekRule(_Type):

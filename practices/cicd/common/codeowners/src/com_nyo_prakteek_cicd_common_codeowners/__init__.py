@@ -13,4 +13,4 @@ class ComNyoPrakteekCicdCommonCodeowners:
     @function
     @check
     async def check(self, ws: Workspace) -> None:
-        prakteek(ws=ws).validate_rule()
+        prakteek(ws=ws).get_rule()

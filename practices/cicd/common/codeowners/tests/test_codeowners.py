@@ -11,7 +11,7 @@ async def test_managed_files() -> None:
     prakteek_client = prakteek(
         ws=ws.with_new_file("CODEOWNERS", " @jesse-we-gotta-cook")
     )
-    rule = prakteek_client.validate_rule()
+    rule = prakteek_client.get_rule()
     managed_files = await prakteek_client.get_managed_files(rule=rule)
     assert len(managed_files) == 1
     assert await managed_files[0].name() == "CODEOWNERS"
