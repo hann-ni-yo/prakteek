@@ -4,7 +4,7 @@ version = "0.1.0"
 dependencies = [
     "dagger-io==1.0.0-beta.32",
     "dagger-clients-core==1.0.0-beta.32",
-"dagger-clients-prakteek",
+    "dagger-clients-prakteek",
 ]
 requires-python = "==3.15.2"
 
@@ -14,6 +14,7 @@ dev = [
     "ty==1.4.0",
     "pytest==9.2.0",
     "opentelemetry-sdk==1.39.1", # TODO FIX when dagger pytest bumps its opentelemetry
+    "pytest-asyncio==2.0.0a1",
 ]
 
 [build-system]
@@ -25,3 +26,8 @@ members = ["clients/prakteek"]
 
 [tool.uv.sources]
 dagger-clients-prakteek = { workspace = true }
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+asyncio_default_test_loop_scope = "session"

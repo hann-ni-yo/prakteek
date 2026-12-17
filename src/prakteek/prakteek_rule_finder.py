@@ -3,7 +3,8 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Protocol
 
-from prakteek.util.frontmatter_client import FrontmatterClient, PrakteekRule
+from prakteek import FrontmatterClient
+from prakteek.domain.prakteek_rule import PrakteekRule
 from prakteek.util.log import Log
 
 log = Log(__name__)

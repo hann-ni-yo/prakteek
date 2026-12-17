@@ -1,33 +1,14 @@
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import cast
 
 import frontmatter
 from frontmatter import Post
 
+from prakteek.domain.prakteek_rule import PrakteekRule, PrakteekRuleMetadata, PrakteekTag
 from prakteek.util.log import Log
 
 log = Log(__name__)
-
-
-@dataclass(frozen=True, kw_only=True)
-class PrakteekTag:
-    name: str
-    value: str
-
-
-@dataclass(frozen=True, kw_only=True)
-class PrakteekRuleMetadata:
-    metadata: dict[str, str] = field(default_factory=dict)
-
-
-@dataclass(frozen=True, kw_only=True)
-class PrakteekRule:
-    name: str
-    description: str
-    tags: list[PrakteekTag] = field(default_factory=list)
-    depends_on: list[str] = field(default_factory=list)
-    metadata: PrakteekRuleMetadata = field(default_factory=PrakteekRuleMetadata)
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -60,6 +41,7 @@ class FrontmatterClient:
             description=cast(str, post["description"]),
             tags=self._parse_tags(cast(list[str], post["tags"])),
             depends_on=cast(list[str], post.get("depends_on") or []),
+            managed_files=cast(list[str], post.get("managed_files") or []),
             metadata=self._parse_or_create_metadata(
                 metadata=cast(dict[str, str], post.metadata.get("metadata") or {}),
                 path=path,

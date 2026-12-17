@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from prakteek import FrontmatterClient
-from prakteek.util.frontmatter_client import PrakteekRule, PrakteekRuleMetadata, PrakteekTag
+from prakteek.domain.prakteek_rule import PrakteekRule, PrakteekRuleMetadata, PrakteekTag
 from prakteek.util.prakteek_validator import PrakteekValidator
 
 
@@ -21,7 +21,7 @@ def prakteek_validator(frontmatter_client: FrontmatterClient) -> PrakteekValidat
 def test_validate_when_no_config_on_path(prakteek_validator: PrakteekValidator) -> None:
     path = Path(tempfile.mkdtemp())
     with pytest.raises(FileNotFoundError, match=f"{path} should have a .prakteek/prakteek.md config file"):
-        prakteek_validator.validate(path=path)
+        prakteek_validator.validate_rule(path=path)
 
 
 def test_validate_with_specified_metadata(prakteek_validator: PrakteekValidator, frontmatter_client: FrontmatterClient) -> None:
@@ -42,7 +42,7 @@ def test_validate_with_specified_metadata(prakteek_validator: PrakteekValidator,
     )
     frontmatter_client.write_rule(rule_dir=str(path), rule=rule)
 
-    parsed_rule = prakteek_validator.validate(path=path)
+    parsed_rule = prakteek_validator.validate_rule(path=path)
 
     assert parsed_rule == rule
 
@@ -59,7 +59,7 @@ def test_validate(prakteek_validator: PrakteekValidator, frontmatter_client: Fro
     )
     frontmatter_client.write_rule(rule_dir=str(path), rule=rule)
 
-    parsed_rule = prakteek_validator.validate(path=path)
+    parsed_rule = prakteek_validator.validate_rule(path=path)
 
     assert parsed_rule.name == rule.name
     assert parsed_rule.description == rule.description

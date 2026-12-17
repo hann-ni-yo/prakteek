@@ -13,8 +13,4 @@ class ComNyoPrakteekCicdCommonCodeowners:
     @function
     @check
     async def check(self, ws: Workspace) -> None:
-        await self.validate_prakteek_config(ws=ws)
-
-    @function
-    async def validate_prakteek_config(self, ws: Workspace) -> str:
-        return await prakteek(ws=ws).validate_rule(directory=await ws.cwd())
+        prakteek(ws=ws).validate_rule()

@@ -5,8 +5,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Protocol
 
+from prakteek.domain.prakteek_rule import PrakteekRule
 from prakteek.prakteek_rule_finder import PrakteekRuleFinder
-from prakteek.util.frontmatter_client import PrakteekRule
 from prakteek.util.log import Log
 
 log = Log(__name__)

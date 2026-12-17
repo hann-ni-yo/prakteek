@@ -3,13 +3,24 @@
 type ModuleTypes {
   pub all: [TypeDef!]! {
     [
+      typeDef.withObject("PrakteekTag"),
+      typeDef.withObject("PrakteekRuleMetadata"),
+      typeDef.withObject("PrakteekRule")
+        .withFunction(
+          function("to_str", typeDef.withKind(TypeDefKind.STRING_KIND))
+        ),
       typeDef.withObject("Prakteek")
         .withFunction(
-          function("container", typeDef.withObject("Container"))
+          function("get_managed_files", typeDef.withListOf(typeDef.withObject("File")))
+            .withArg("rule", typeDef.withObject("PrakteekRule"))
         )
         .withFunction(
-          function("validate_rule", typeDef.withKind(TypeDefKind.STRING_KIND))
-            .withArg("directory", typeDef.withKind(TypeDefKind.STRING_KIND))
+          function("required_file_exists", typeDef.withOptional(true).withObject("File"))
+            .withArg("file_path", typeDef.withKind(TypeDefKind.STRING_KIND))
+        )
+        .withFunction(
+          function("validate_rule", typeDef.withObject("PrakteekRule"))
+            .withArg("directory", typeDef.withOptional(true).withObject("Directory").withOptional(true), defaultValue: ("null" :: Dagger.JSON!))
         )
         .withConstructor(
           function("", typeDef.withObject("Prakteek"))

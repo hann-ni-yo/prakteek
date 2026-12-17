@@ -131,6 +131,7 @@ dependencies = [
 dev = [
     { name = "opentelemetry-sdk" },
     { name = "pytest" },
+    { name = "pytest-asyncio" },
     { name = "ruff" },
     { name = "ty" },
 ]
@@ -146,6 +147,7 @@ requires-dist = [
 dev = [
     { name = "opentelemetry-sdk", specifier = "==1.39.1" },
     { name = "pytest", specifier = "==9.2.0" },
+    { name = "pytest-asyncio", specifier = "==2.0.0a1" },
     { name = "ruff", specifier = "==0.17.7" },
     { name = "ty", specifier = "==1.4.0" },
 ]
@@ -473,6 +475,18 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/79/42/bb4641652e58dedeac2ec51abc1f8cae4fee4ec63899a0999016229a0f2a/pytest-9.2.0.tar.gz", hash = "sha256:97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b", size = 1797555, upload-time = "2026-10-27T21:30:20.728Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/51/39/1f5d8c8877a0fa327db959c19341d4be61660de1ab6b7391f9eb805bcd67/pytest-9.2.0-py3-none-any.whl", hash = "sha256:07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588", size = 411776, upload-time = "2026-10-27T21:30:19.131Z" },
+]
+
+[[package]]
+name = "pytest-asyncio"
+version = "2.0.0a1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pytest" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/02/f4/f93420ae74368dc78d2772d742691b05e8d09b7fdcca4c86a4f2a571a08a/pytest_asyncio-2.0.0a1.tar.gz", hash = "sha256:ff414952c8659b6752e8688b7533a68ed28bf1de11221b8bcb4081b279440b08", size = 138835, upload-time = "2026-11-13T16:56:19.533Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/79/05/e993ddb58a9b514c9e4f4a447b69dcc9716b3ed3de915fa36e8c5a30beff/pytest_asyncio-2.0.0a1-py3-none-any.whl", hash = "sha256:a6a27f1ebaa7e47e46a7d1a7ff96896ffa9a80d622ea87f5686686050ac6c499", size = 16698, upload-time = "2026-11-13T16:56:18.229Z" },
 ]
 
 [[package]]
