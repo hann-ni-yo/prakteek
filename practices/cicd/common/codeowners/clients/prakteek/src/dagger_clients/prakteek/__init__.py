@@ -28,7 +28,8 @@ from ._target import CORE_DIGEST, NAME, PIN, REF
 _check_core(NAME, CORE_DIGEST, _installed_core)
 
 from dagger_clients.core import (  # noqa: E402
-    Container,
+    Directory,
+    File,
     Workspace,
 )
 
@@ -38,10 +39,14 @@ _TARGET = _Target(name=NAME, ref=REF, pin=PIN)
 
 class Prakteek(_Type):
 
-    def container(self) -> Container:
-        _args: list[_Arg] = []
-        _ctx = self._select("container", _args)
-        return Container(_ctx)
+    async def get_managed_files(self, rule: "PrakteekRule") -> list[File]:
+        if not (isinstance(rule, PrakteekRule)):
+            raise _type_error("Prakteek.get_managed_files", "rule", rule, "PrakteekRule")
+        _args = [
+            _Arg("rule", rule),
+        ]
+        _ctx = self._select("getManagedFiles", _args)
+        return await _ctx.execute_object_list(File)
 
     async def id(self) -> str:
         """A unique identifier for this Prakteek.
@@ -71,7 +76,56 @@ class Prakteek(_Type):
         _ctx = self._select("id", _args)
         return await _ctx.execute(str)
 
-    async def validate_rule(self, directory: str) -> str:
+    def required_file_exists(self, file_path: str) -> File:
+        if not (isinstance(file_path, str)):
+            raise _type_error("Prakteek.required_file_exists", "file_path", file_path, "str")
+        _args = [
+            _Arg("filePath", file_path),
+        ]
+        _ctx = self._select("requiredFileExists", _args)
+        return File(_ctx)
+
+    def validate_rule(self, *, directory: Directory | None = None,) -> "PrakteekRule":
+        if not (directory is None or isinstance(directory, Directory)):
+            raise _type_error("Prakteek.validate_rule", "directory", directory, "Directory | None")
+        _args = [
+            _Arg("directory", directory, None),
+        ]
+        _ctx = self._select("validateRule", _args)
+        return PrakteekRule(_ctx)
+
+
+class PrakteekRule(_Type):
+
+    async def id(self) -> str:
+        """A unique identifier for this PrakteekRule.
+
+        Note
+        ----
+        This is lazily evaluated, no operation is actually run.
+
+        Returns
+        -------
+        str
+            The `ID` scalar type represents a unique identifier, often used to
+            refetch an object or as key for a cache. The ID type appears in a
+            JSON response as a String; however, it is not intended to be
+            human-readable. When expected as an input type, any string (such
+            as `"4"`) or integer (such as `4`) input value will be accepted as
+            an ID.
+
+        Raises
+        ------
+        ExecuteTimeoutError
+            If the time to execute the query exceeds the configured timeout.
+        QueryError
+            If the API returns an error.
+        """
+        _args: list[_Arg] = []
+        _ctx = self._select("id", _args)
+        return await _ctx.execute(str)
+
+    async def to_str(self) -> str:
         """Returns
         -------
         str
@@ -86,12 +140,70 @@ class Prakteek(_Type):
         QueryError
             If the API returns an error.
         """
-        if not (isinstance(directory, str)):
-            raise _type_error("Prakteek.validate_rule", "directory", directory, "str")
-        _args = [
-            _Arg("directory", directory),
-        ]
-        _ctx = self._select("validateRule", _args)
+        _args: list[_Arg] = []
+        _ctx = self._select("toStr", _args)
+        return await _ctx.execute(str)
+
+
+class PrakteekRuleMetadata(_Type):
+
+    async def id(self) -> str:
+        """A unique identifier for this PrakteekRuleMetadata.
+
+        Note
+        ----
+        This is lazily evaluated, no operation is actually run.
+
+        Returns
+        -------
+        str
+            The `ID` scalar type represents a unique identifier, often used to
+            refetch an object or as key for a cache. The ID type appears in a
+            JSON response as a String; however, it is not intended to be
+            human-readable. When expected as an input type, any string (such
+            as `"4"`) or integer (such as `4`) input value will be accepted as
+            an ID.
+
+        Raises
+        ------
+        ExecuteTimeoutError
+            If the time to execute the query exceeds the configured timeout.
+        QueryError
+            If the API returns an error.
+        """
+        _args: list[_Arg] = []
+        _ctx = self._select("id", _args)
+        return await _ctx.execute(str)
+
+
+class PrakteekTag(_Type):
+
+    async def id(self) -> str:
+        """A unique identifier for this PrakteekTag.
+
+        Note
+        ----
+        This is lazily evaluated, no operation is actually run.
+
+        Returns
+        -------
+        str
+            The `ID` scalar type represents a unique identifier, often used to
+            refetch an object or as key for a cache. The ID type appears in a
+            JSON response as a String; however, it is not intended to be
+            human-readable. When expected as an input type, any string (such
+            as `"4"`) or integer (such as `4`) input value will be accepted as
+            an ID.
+
+        Raises
+        ------
+        ExecuteTimeoutError
+            If the time to execute the query exceeds the configured timeout.
+        QueryError
+            If the API returns an error.
+        """
+        _args: list[_Arg] = []
+        _ctx = self._select("id", _args)
         return await _ctx.execute(str)
 
 
@@ -116,5 +228,8 @@ def prakteek(ws: Workspace, *, base_image_address: str = 'python:3.15.2', sessio
 
 __all__ = [
     "Prakteek",
+    "PrakteekRule",
+    "PrakteekRuleMetadata",
+    "PrakteekTag",
     "prakteek",
 ]
