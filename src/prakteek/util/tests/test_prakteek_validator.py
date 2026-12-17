@@ -5,7 +5,12 @@ import pytest
 
 from prakteek import FrontmatterClient
 from prakteek.domain.prakteek_rule import PrakteekRule, PrakteekRuleMetadata, PrakteekTag
-from prakteek.util.prakteek_validator import PrakteekValidator
+from prakteek.util.prakteek_config_client import PrakteekConfigClient
+
+
+@pytest.fixture
+def practices_dir() -> Path:
+    return Path(__file__).resolve().parents[4] / "practices"
 
 
 @pytest.fixture
@@ -14,17 +19,17 @@ def frontmatter_client() -> FrontmatterClient:
 
 
 @pytest.fixture
-def prakteek_validator(frontmatter_client: FrontmatterClient) -> PrakteekValidator:
-    return PrakteekValidator(frontmatter_client=frontmatter_client)
+def prakteek_validator(frontmatter_client: FrontmatterClient) -> PrakteekConfigClient:
+    return PrakteekConfigClient(frontmatter_client=frontmatter_client)
 
 
-def test_validate_when_no_config_on_path(prakteek_validator: PrakteekValidator) -> None:
+def test_validate_when_no_config_on_path(prakteek_validator: PrakteekConfigClient) -> None:
     path = Path(tempfile.mkdtemp())
     with pytest.raises(FileNotFoundError, match=f"{path} should have a .prakteek/prakteek.md config file"):
-        prakteek_validator.validate_rule(path=path)
+        prakteek_validator.get_rule(path=path)
 
 
-def test_validate_with_specified_metadata(prakteek_validator: PrakteekValidator, frontmatter_client: FrontmatterClient) -> None:
+def test_validate_with_specified_metadata(prakteek_validator: PrakteekConfigClient, frontmatter_client: FrontmatterClient) -> None:
     path = Path(tempfile.mkdtemp())
     rule = PrakteekRule(
         name="name",
@@ -42,12 +47,12 @@ def test_validate_with_specified_metadata(prakteek_validator: PrakteekValidator,
     )
     frontmatter_client.write_rule(rule_dir=str(path), rule=rule)
 
-    parsed_rule = prakteek_validator.validate_rule(path=path)
+    parsed_rule = prakteek_validator.get_rule(path=path)
 
     assert parsed_rule == rule
 
 
-def test_validate(prakteek_validator: PrakteekValidator, frontmatter_client: FrontmatterClient) -> None:
+def test_validate(prakteek_validator: PrakteekConfigClient, frontmatter_client: FrontmatterClient) -> None:
     path = Path(tempfile.mkdtemp())
     rule = PrakteekRule(
         name="name",
@@ -59,7 +64,7 @@ def test_validate(prakteek_validator: PrakteekValidator, frontmatter_client: Fro
     )
     frontmatter_client.write_rule(rule_dir=str(path), rule=rule)
 
-    parsed_rule = prakteek_validator.validate_rule(path=path)
+    parsed_rule = prakteek_validator.get_rule(path=path)
 
     assert parsed_rule.name == rule.name
     assert parsed_rule.description == rule.description
@@ -71,3 +76,24 @@ def test_validate(prakteek_validator: PrakteekValidator, frontmatter_client: Fro
             "rule_type": "disk",
         }
     )
+
+
+def test_find_prakteek_rules(prakteek_validator: PrakteekConfigClient, practices_dir: Path) -> None:
+    prakteek_rules = prakteek_validator.find_rules(path=practices_dir)
+    assert len(prakteek_rules) == 8
+
+
+def test_find_prakteek_rules_ignores_virtual_environments(prakteek_validator: PrakteekConfigClient, tmp_path: Path) -> None:
+    venv_path = tmp_path / ".venv" / "lib"
+    venv_path.mkdir(parents=True)
+    (venv_path / "metadata.md").write_text("not a practice")
+
+    assert prakteek_validator.find_rules(path=tmp_path) == []
+
+
+def test_find_prakteek_rules_ignores_pytest_cache(prakteek_validator: PrakteekConfigClient, tmp_path: Path) -> None:
+    cache_path = tmp_path / ".pytest_cache"
+    cache_path.mkdir()
+    (cache_path / "README.md").write_text("not a practice")
+
+    assert prakteek_validator.find_rules(path=tmp_path) == []
