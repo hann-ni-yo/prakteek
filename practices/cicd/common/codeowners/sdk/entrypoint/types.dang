@@ -3,14 +3,24 @@
 type ModuleTypes {
   pub all: [TypeDef!]! {
     [
+      typeDef.withObject("CodeownersConfig")
+        .withFunction(
+          function("to_str", typeDef.withKind(TypeDefKind.STRING_KIND))
+        ),
       typeDef.withObject("ComNyoPrakteekCicdCommonCodeowners")
         .withFunction(
           function("check", typeDef.withOptional(true).withKind(TypeDefKind.VOID_KIND))
             .withCheck
-            .withArg("ws", typeDef.withObject("Workspace"), description: "A Dagger workspace detected from the current working directory or\nconstructed from a Directory.")
+        )
+        .withFunction(
+          function("get_codeowners_config", typeDef.withObject("CodeownersConfig"))
+        )
+        .withFunction(
+          function("get_expected_codeowners_content", typeDef.withKind(TypeDefKind.STRING_KIND))
         )
         .withConstructor(
           function("", typeDef.withObject("ComNyoPrakteekCicdCommonCodeowners"))
+            .withArg("ws", typeDef.withObject("Workspace"), description: "A Dagger workspace detected from the current working directory or\nconstructed from a Directory.")
         ),
     ]
   }
