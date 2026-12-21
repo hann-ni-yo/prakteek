@@ -2,5 +2,5 @@
 
 NAME = "prakteek"
 REF = "https://github.com/hann-ni-yo/prakteek@main"
-PIN = "502c7096b326d05b399f8453fe404b9df2c6a9af"
+PIN = "730a8cb4100f1505b5cc057c4724c33e7285c455"
 CORE_DIGEST = "sha256:0a953d8da0b8854caba2820a8450a4d829101f614bb7cabc456063f423cecaeb"
