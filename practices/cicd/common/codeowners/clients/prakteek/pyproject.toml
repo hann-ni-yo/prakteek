@@ -1,10 +1,10 @@
 [project]
 name = "dagger-clients-prakteek"
 version = "0.0.0"
-dependencies = ["dagger-io==1.0.0-beta.32", "dagger-clients-core==1.0.0-beta.32"]
+dependencies = ["dagger-io==1.0.0b34", "dagger-clients-core==1.0.0b34"]
 
 [build-system]
-requires = ["uv_build>=0.8.4,<0.14.0"]
+requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
