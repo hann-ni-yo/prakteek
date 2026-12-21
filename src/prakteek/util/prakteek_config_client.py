@@ -45,7 +45,8 @@ class PrakteekConfigClient:
 
     @staticmethod
     def _validate_metadata(rule: PrakteekRule) -> None:
-        if rule.metadata.metadata.get("rule_type") != "disk":
+        metadata = {item.key: item.value for item in rule.metadata.metadata}
+        if metadata.get("rule_type") != "disk":
             raise NotImplementedError("Currently only rules with rule_type=disk are supported")
-        elif rule.metadata.metadata.get("rule_path") is None:
+        elif metadata.get("rule_path") is None:
             raise KeyError("Disk rules need to have a rule_path")

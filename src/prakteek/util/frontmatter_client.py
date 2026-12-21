@@ -1,11 +1,12 @@
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import cast
 
 import frontmatter
 from frontmatter import Post
 
-from prakteek.domain.prakteek_rule import PrakteekRule, PrakteekRuleMetadata, PrakteekTag
+from prakteek import PrakteekDefaults
+from prakteek.domain.prakteek_rule import PrakteekMetadataKeyValue, PrakteekRule, PrakteekRuleMetadata, PrakteekTag
 from prakteek.util.log import Log
 
 log = Log(__name__)
@@ -13,10 +14,11 @@ log = Log(__name__)
 
 @dataclass(frozen=True, kw_only=True)
 class FrontmatterClient:
-    @staticmethod
-    def write_rule(rule_dir: str, rule: PrakteekRule) -> None:
+    rule_location: str = field(default=PrakteekDefaults.DEFAULT_PRAKTEEK_RULE_LOCATION)
+
+    def write_rule(self, rule_dir: str, rule: PrakteekRule) -> None:
         log.info(f"Writing rule: {rule} to {rule_dir}")
-        rule_path = Path(rule_dir, ".prakteek/prakteek.md")
+        rule_path = Path(rule_dir, self.rule_location)
         rule_path.parent.mkdir(parents=True, exist_ok=True)
         post = FrontmatterClient._create_post(rule)
         with rule_path.open("w") as rule_config_file:
@@ -26,7 +28,7 @@ class FrontmatterClient:
     def _create_post(rule: PrakteekRule) -> Post:
         post = frontmatter.Post("", **asdict(rule))
         post["tags"] = [f"{tag.name}:{tag.value}" for tag in rule.tags]
-        post["metadata"] = {} if not rule.metadata else rule.metadata.metadata
+        post["metadata"] = {item.key: item.value for item in rule.metadata.metadata}
         return post
 
     def read_file(self, path: str) -> PrakteekRule:
@@ -43,7 +45,7 @@ class FrontmatterClient:
             depends_on=cast(list[str], post.get("depends_on") or []),
             managed_files=cast(list[str], post.get("managed_files") or []),
             metadata=self._parse_or_create_metadata(
-                metadata=cast(dict[str, str], post.metadata.get("metadata") or {}),
+                metadata=cast(dict[str, str] | None, post.metadata.get("metadata")),
                 path=path,
             ),
         )
@@ -53,8 +55,7 @@ class FrontmatterClient:
         return [PrakteekTag(name=parts[0], value=parts[1]) for tag in tags if (parts := tag.split(":"))]
 
     @staticmethod
-    def _parse_or_create_metadata(metadata: dict[str, str], path: str) -> PrakteekRuleMetadata:
+    def _parse_or_create_metadata(metadata: dict[str, str] | None, path: str) -> PrakteekRuleMetadata:
         if not metadata:
-            return PrakteekRuleMetadata(metadata={"rule_type": "disk", "rule_path": path})
-        else:
-            return PrakteekRuleMetadata(metadata=metadata)
+            metadata = {"rule_type": "disk", "rule_path": path}
+        return PrakteekRuleMetadata(metadata=[PrakteekMetadataKeyValue(key=key, value=value) for key, value in metadata.items()])

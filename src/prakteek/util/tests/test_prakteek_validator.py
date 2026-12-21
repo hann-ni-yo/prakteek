@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from prakteek import FrontmatterClient
-from prakteek.domain.prakteek_rule import PrakteekRule, PrakteekRuleMetadata, PrakteekTag
+from prakteek.domain.prakteek_rule import PrakteekMetadataKeyValue, PrakteekRule, PrakteekRuleMetadata, PrakteekTag
 from prakteek.util.prakteek_config_client import PrakteekConfigClient
 
 
@@ -39,10 +39,10 @@ def test_validate_with_specified_metadata(prakteek_validator: PrakteekConfigClie
             PrakteekTag(name="tagName2", value="tagValue2"),
         ],
         metadata=PrakteekRuleMetadata(
-            metadata={
-                "rule_path": str(path / ".prakteek/prakteek.md"),
-                "rule_type": "disk",
-            }
+            metadata=[
+                PrakteekMetadataKeyValue(key="rule_path", value=str(path / ".prakteek/prakteek.md")),
+                PrakteekMetadataKeyValue(key="rule_type", value="disk"),
+            ]
         ),
     )
     frontmatter_client.write_rule(rule_dir=str(path), rule=rule)
@@ -71,10 +71,10 @@ def test_validate(prakteek_validator: PrakteekConfigClient, frontmatter_client: 
     assert parsed_rule.tags == rule.tags
 
     assert parsed_rule.metadata == PrakteekRuleMetadata(
-        metadata={
-            "rule_path": str(path / ".prakteek/prakteek.md"),
-            "rule_type": "disk",
-        }
+        metadata=[
+            PrakteekMetadataKeyValue(key="rule_type", value="disk"),
+            PrakteekMetadataKeyValue(key="rule_path", value=str(path / ".prakteek/prakteek.md")),
+        ]
     )
 
 

@@ -3,7 +3,10 @@
 type ModuleTypes {
   pub all: [TypeDef!]! {
     [
+      typeDef.withObject("PrakteekConfigKeyValue"),
+      typeDef.withObject("PrakteekConfig"),
       typeDef.withObject("PrakteekTag"),
+      typeDef.withObject("PrakteekMetadataKeyValue"),
       typeDef.withObject("PrakteekRuleMetadata"),
       typeDef.withObject("PrakteekRule")
         .withFunction(
@@ -13,6 +16,16 @@ type ModuleTypes {
         .withFunction(
           function("get_managed_files", typeDef.withListOf(typeDef.withObject("File")))
             .withArg("rule", typeDef.withObject("PrakteekRule"))
+        )
+        .withFunction(
+          function("get_prakteek_config_location", typeDef.withKind(TypeDefKind.STRING_KIND))
+        )
+        .withFunction(
+          function("get_prakteek_rule_config", typeDef.withObject("PrakteekConfig"))
+            .withArg("rule", typeDef.withObject("PrakteekRule"))
+        )
+        .withFunction(
+          function("get_prakteek_rule_location", typeDef.withKind(TypeDefKind.STRING_KIND))
         )
         .withFunction(
           function("get_rule", typeDef.withObject("PrakteekRule"))
