@@ -17,6 +17,7 @@ dev = [
     "ty==1.5.0",
     "pytest==9.2.0",
     "opentelemetry-sdk==1.39.1", # TODO FIX when dagger pytest bumps its opentelemetry
+    "pytest-asyncio==2.0.0a1",
 ]
 
 [build-system]
@@ -28,6 +29,11 @@ where = ["src"]
 include = ["prakteek*"]
 exclude = ["*.tests*"]
 
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+asyncio_default_test_loop_scope = "session"
+
 [tool.ruff]
 exclude = [
     "venv",
@@ -36,6 +42,9 @@ exclude = [
 
 line-length = 240
 indent-width = 4
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["dagger.field"]
 
 [tool.uv.workspace]
 members = []
