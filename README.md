@@ -1,7 +1,11 @@
-# Installation
-This app is a simple cli that lists best software engineering practices
+![Made in the EU](docs/assets/made-in-the-eu.svg)
 
-## Prerequisites
+## About
+Declare, use and reuse development practices in a portable and vendor independent format. Free now and forever.
+
+## Installation
+
+### Prerequisites
 1. Make sure you have installed:
 - [uv](https://github.com/astral-sh/uv)  
 - [dagger-cli](https://docs.dagger.io/getting-started/install/) 
@@ -17,7 +21,7 @@ uv python install
 uv sync --locked
 ```
 
-## Testing
+### Testing
 
 ```shell
 uv run python -m pytest
@@ -26,9 +30,9 @@ uv run python -m pytest
 dagger check --pytest
 ```
 
-## Linting and formatting
+### Linting and formatting
 
-### Check without modifying
+#### Check without modifying
 
 ```shell
 uv run ruff check . && uv run ruff format --check --diff .
@@ -37,7 +41,7 @@ uv run ruff check . && uv run ruff format --check --diff .
 dagger check --ruff
 ```
 
-### Fix lint/format
+#### Fix lint/format
  
 ```shell
 uv run ruff check --fix . && uv run ruff format . 
@@ -46,7 +50,7 @@ uv run ruff check --fix . && uv run ruff format .
 dagger call ruff projects fix -y && dagger generate --ruff -y
 ```
 
-## Typecheck
+### Typecheck
 
 ```shell
 uv run ty check
@@ -55,7 +59,7 @@ uv run ty check
 dagger check --ty
 ```
 
-## Example dagger runs
+### Example dagger runs
 ```shell
 dagger generate -y
 dagger call prakteek read-rule --directory=practices/cicd/common/license
