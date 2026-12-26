@@ -21,6 +21,9 @@ dev = [
 requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
+[tool.uv]
+preview-features = ["centralized-project-envs"]
+
 [tool.uv.workspace]
 members = ["clients/prakteek"]
 

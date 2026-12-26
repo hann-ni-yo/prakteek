@@ -4,28 +4,28 @@ import dagger
 from dagger import function, object_type
 
 
+@dataclass(kw_only=True)
 @object_type
-@dataclass(frozen=True, kw_only=True)
 class PrakteekTag:
     name: str = dagger.field()
     value: str = dagger.field()
 
 
+@dataclass(kw_only=True)
 @object_type
-@dataclass(frozen=True, kw_only=True)
 class PrakteekMetadataKeyValue:
     key: str = dagger.field()
     value: str = dagger.field()
 
 
+@dataclass(kw_only=True)
 @object_type
-@dataclass(frozen=True, kw_only=True)
 class PrakteekRuleMetadata:
     metadata: list[PrakteekMetadataKeyValue] = dagger.field(default=list)
 
 
+@dataclass(kw_only=True)
 @object_type
-@dataclass(frozen=True, kw_only=True)
 class PrakteekRule:
     name: str = dagger.field()
     description: str = dagger.field()
