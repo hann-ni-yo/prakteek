@@ -13,7 +13,6 @@ dev = [
     "ruff==0.17.8",
     "ty==1.5.0",
     "pytest==9.2.0",
-    "opentelemetry-sdk==1.39.1", # TODO FIX when dagger pytest bumps its opentelemetry
     "pytest-asyncio==2.0.0a1",
 ]
 
