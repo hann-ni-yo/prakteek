@@ -1,8 +1,14 @@
+import json
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
+from typing import cast
 
-from prakteek import FrontmatterClient
+from dagger import QueryError
+from dagger_clients.core import ExistsType, File, Workspace
+
+from prakteek import FrontmatterClient, PrakteekDefaults
+from prakteek.domain.prakteek_config import PrakteekConfig, PrakteekConfigKeyValue
 from prakteek.domain.prakteek_rule import PrakteekRule
 from prakteek.util.log import Log
 
@@ -35,6 +41,42 @@ class PrakteekConfigClient:
                 continue
             rules.append(self.frontmatter_client.read_file(path=str(p.resolve())))
         return rules
+
+    @staticmethod
+    async def get_managed_files(workspace: Workspace, rule: PrakteekRule) -> list[File]:
+        files = []
+        for file_path in rule.managed_files:
+            if not await workspace.directory(".").exists(path=file_path, expected_type=ExistsType.REGULAR_TYPE):
+                raise FileNotFoundError(f"{file_path} is managed by prakteek and is required to exist")
+            files.append(await workspace.file(path=file_path))
+        return files
+
+    @staticmethod
+    def get_prakteek_rule_location() -> str:
+        return PrakteekDefaults.DEFAULT_PRAKTEEK_RULE_LOCATION
+
+    @staticmethod
+    def get_prakteek_config_location() -> str:
+        return PrakteekDefaults.DEFAULT_PRAKTEEK_CONFIG_LOCATION
+
+    async def get_prakteek_rule_config(self, workspace: Workspace, rule: PrakteekRule) -> PrakteekConfig:
+        raw_config = await self._get_raw_config(workspace=workspace)
+        raw_config_for_rule = cast(dict[str, str], raw_config.get(rule.name, {}))
+        return self._parse_raw_config(raw_config=raw_config_for_rule)
+
+    @staticmethod
+    def _parse_raw_config(raw_config: dict[str, str]) -> PrakteekConfig:
+        config = []
+        for key_value_pair in list(raw_config.items()):
+            config.append(PrakteekConfigKeyValue(key=key_value_pair[0], value=key_value_pair[1]))
+        return PrakteekConfig(vals=config)
+
+    async def _get_raw_config(self, workspace: Workspace) -> dict[str, str]:
+        try:
+            content = await workspace.file(self.get_prakteek_config_location()).contents()
+            return json.loads(content)
+        except QueryError:
+            return {}
 
     @staticmethod
     def _validate_directory_structure(path: Path):
