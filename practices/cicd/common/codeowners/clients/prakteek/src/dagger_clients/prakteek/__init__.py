@@ -43,6 +43,53 @@ class Prakteek(_Type):
         _ctx = self._select("getManagedFiles", _args)
         return await _ctx.execute_object_list(File)
 
+    async def get_prakteek_config_location(self) -> str:
+        """Returns
+        -------
+        str
+            The `String` scalar type represents textual data, represented as
+            UTF-8 character sequences. The String type is most often used by
+            GraphQL to represent free-form human-readable text.
+
+        Raises
+        ------
+        ExecuteTimeoutError
+            If the time to execute the query exceeds the configured timeout.
+        QueryError
+            If the API returns an error.
+        """
+        _args: list[_Arg] = []
+        _ctx = self._select("getPrakteekConfigLocation", _args)
+        return await _ctx.execute(str)
+
+    def get_prakteek_rule_config(self, rule: "PrakteekRule") -> "PrakteekConfig":
+        if not (isinstance(rule, PrakteekRule)):
+            raise _type_error("Prakteek.get_prakteek_rule_config", "rule", rule, "PrakteekRule")
+        _args = [
+            _Arg("rule", rule),
+        ]
+        _ctx = self._select("getPrakteekRuleConfig", _args)
+        return PrakteekConfig(_ctx)
+
+    async def get_prakteek_rule_location(self) -> str:
+        """Returns
+        -------
+        str
+            The `String` scalar type represents textual data, represented as
+            UTF-8 character sequences. The String type is most often used by
+            GraphQL to represent free-form human-readable text.
+
+        Raises
+        ------
+        ExecuteTimeoutError
+            If the time to execute the query exceeds the configured timeout.
+        QueryError
+            If the API returns an error.
+        """
+        _args: list[_Arg] = []
+        _ctx = self._select("getPrakteekRuleLocation", _args)
+        return await _ctx.execute(str)
+
     def get_rule(self, *, directory: Directory | None = None,) -> "PrakteekRule":
         if not (directory is None or isinstance(directory, Directory)):
             raise _type_error("Prakteek.get_rule", "directory", directory, "Directory | None")
@@ -81,7 +128,219 @@ class Prakteek(_Type):
         return await _ctx.execute(str)
 
 
+class PrakteekConfig(_Type):
+
+    async def id(self) -> str:
+        """A unique identifier for this PrakteekConfig.
+
+        Note
+        ----
+        This is lazily evaluated, no operation is actually run.
+
+        Returns
+        -------
+        str
+            The `ID` scalar type represents a unique identifier, often used to
+            refetch an object or as key for a cache. The ID type appears in a
+            JSON response as a String; however, it is not intended to be
+            human-readable. When expected as an input type, any string (such
+            as `"4"`) or integer (such as `4`) input value will be accepted as
+            an ID.
+
+        Raises
+        ------
+        ExecuteTimeoutError
+            If the time to execute the query exceeds the configured timeout.
+        QueryError
+            If the API returns an error.
+        """
+        _args: list[_Arg] = []
+        _ctx = self._select("id", _args)
+        return await _ctx.execute(str)
+
+    async def vals(self) -> list["PrakteekConfigKeyValue"]:
+        _args: list[_Arg] = []
+        _ctx = self._select("vals", _args)
+        return await _ctx.execute_object_list(PrakteekConfigKeyValue)
+
+
+class PrakteekConfigKeyValue(_Type):
+
+    async def id(self) -> str:
+        """A unique identifier for this PrakteekConfigKeyValue.
+
+        Note
+        ----
+        This is lazily evaluated, no operation is actually run.
+
+        Returns
+        -------
+        str
+            The `ID` scalar type represents a unique identifier, often used to
+            refetch an object or as key for a cache. The ID type appears in a
+            JSON response as a String; however, it is not intended to be
+            human-readable. When expected as an input type, any string (such
+            as `"4"`) or integer (such as `4`) input value will be accepted as
+            an ID.
+
+        Raises
+        ------
+        ExecuteTimeoutError
+            If the time to execute the query exceeds the configured timeout.
+        QueryError
+            If the API returns an error.
+        """
+        _args: list[_Arg] = []
+        _ctx = self._select("id", _args)
+        return await _ctx.execute(str)
+
+    async def key(self) -> str:
+        """Returns
+        -------
+        str
+            The `String` scalar type represents textual data, represented as
+            UTF-8 character sequences. The String type is most often used by
+            GraphQL to represent free-form human-readable text.
+
+        Raises
+        ------
+        ExecuteTimeoutError
+            If the time to execute the query exceeds the configured timeout.
+        QueryError
+            If the API returns an error.
+        """
+        _args: list[_Arg] = []
+        _ctx = self._select("key", _args)
+        return await _ctx.execute(str)
+
+    async def value(self) -> str:
+        """Returns
+        -------
+        str
+            The `String` scalar type represents textual data, represented as
+            UTF-8 character sequences. The String type is most often used by
+            GraphQL to represent free-form human-readable text.
+
+        Raises
+        ------
+        ExecuteTimeoutError
+            If the time to execute the query exceeds the configured timeout.
+        QueryError
+            If the API returns an error.
+        """
+        _args: list[_Arg] = []
+        _ctx = self._select("value", _args)
+        return await _ctx.execute(str)
+
+
+class PrakteekMetadataKeyValue(_Type):
+
+    async def id(self) -> str:
+        """A unique identifier for this PrakteekMetadataKeyValue.
+
+        Note
+        ----
+        This is lazily evaluated, no operation is actually run.
+
+        Returns
+        -------
+        str
+            The `ID` scalar type represents a unique identifier, often used to
+            refetch an object or as key for a cache. The ID type appears in a
+            JSON response as a String; however, it is not intended to be
+            human-readable. When expected as an input type, any string (such
+            as `"4"`) or integer (such as `4`) input value will be accepted as
+            an ID.
+
+        Raises
+        ------
+        ExecuteTimeoutError
+            If the time to execute the query exceeds the configured timeout.
+        QueryError
+            If the API returns an error.
+        """
+        _args: list[_Arg] = []
+        _ctx = self._select("id", _args)
+        return await _ctx.execute(str)
+
+    async def key(self) -> str:
+        """Returns
+        -------
+        str
+            The `String` scalar type represents textual data, represented as
+            UTF-8 character sequences. The String type is most often used by
+            GraphQL to represent free-form human-readable text.
+
+        Raises
+        ------
+        ExecuteTimeoutError
+            If the time to execute the query exceeds the configured timeout.
+        QueryError
+            If the API returns an error.
+        """
+        _args: list[_Arg] = []
+        _ctx = self._select("key", _args)
+        return await _ctx.execute(str)
+
+    async def value(self) -> str:
+        """Returns
+        -------
+        str
+            The `String` scalar type represents textual data, represented as
+            UTF-8 character sequences. The String type is most often used by
+            GraphQL to represent free-form human-readable text.
+
+        Raises
+        ------
+        ExecuteTimeoutError
+            If the time to execute the query exceeds the configured timeout.
+        QueryError
+            If the API returns an error.
+        """
+        _args: list[_Arg] = []
+        _ctx = self._select("value", _args)
+        return await _ctx.execute(str)
+
+
 class PrakteekRule(_Type):
+
+    async def depends_on(self) -> list[str]:
+        """Returns
+        -------
+        list[str]
+            The `String` scalar type represents textual data, represented as
+            UTF-8 character sequences. The String type is most often used by
+            GraphQL to represent free-form human-readable text.
+
+        Raises
+        ------
+        ExecuteTimeoutError
+            If the time to execute the query exceeds the configured timeout.
+        QueryError
+            If the API returns an error.
+        """
+        _args: list[_Arg] = []
+        _ctx = self._select("dependsOn", _args)
+        return await _ctx.execute(list[str])
+
+    async def description(self) -> str:
+        """Returns
+        -------
+        str
+            The `String` scalar type represents textual data, represented as
+            UTF-8 character sequences. The String type is most often used by
+            GraphQL to represent free-form human-readable text.
+
+        Raises
+        ------
+        ExecuteTimeoutError
+            If the time to execute the query exceeds the configured timeout.
+        QueryError
+            If the API returns an error.
+        """
+        _args: list[_Arg] = []
+        _ctx = self._select("description", _args)
+        return await _ctx.execute(str)
 
     async def id(self) -> str:
         """A unique identifier for this PrakteekRule.
@@ -110,6 +369,54 @@ class PrakteekRule(_Type):
         _args: list[_Arg] = []
         _ctx = self._select("id", _args)
         return await _ctx.execute(str)
+
+    async def managed_files(self) -> list[str]:
+        """Returns
+        -------
+        list[str]
+            The `String` scalar type represents textual data, represented as
+            UTF-8 character sequences. The String type is most often used by
+            GraphQL to represent free-form human-readable text.
+
+        Raises
+        ------
+        ExecuteTimeoutError
+            If the time to execute the query exceeds the configured timeout.
+        QueryError
+            If the API returns an error.
+        """
+        _args: list[_Arg] = []
+        _ctx = self._select("managedFiles", _args)
+        return await _ctx.execute(list[str])
+
+    def metadata(self) -> "PrakteekRuleMetadata":
+        _args: list[_Arg] = []
+        _ctx = self._select("metadata", _args)
+        return PrakteekRuleMetadata(_ctx)
+
+    async def name(self) -> str:
+        """Returns
+        -------
+        str
+            The `String` scalar type represents textual data, represented as
+            UTF-8 character sequences. The String type is most often used by
+            GraphQL to represent free-form human-readable text.
+
+        Raises
+        ------
+        ExecuteTimeoutError
+            If the time to execute the query exceeds the configured timeout.
+        QueryError
+            If the API returns an error.
+        """
+        _args: list[_Arg] = []
+        _ctx = self._select("name", _args)
+        return await _ctx.execute(str)
+
+    async def tags(self) -> list["PrakteekTag"]:
+        _args: list[_Arg] = []
+        _ctx = self._select("tags", _args)
+        return await _ctx.execute_object_list(PrakteekTag)
 
     async def to_str(self) -> str:
         """Returns
@@ -161,6 +468,11 @@ class PrakteekRuleMetadata(_Type):
         _ctx = self._select("id", _args)
         return await _ctx.execute(str)
 
+    async def metadata(self) -> list[PrakteekMetadataKeyValue]:
+        _args: list[_Arg] = []
+        _ctx = self._select("metadata", _args)
+        return await _ctx.execute_object_list(PrakteekMetadataKeyValue)
+
 
 class PrakteekTag(_Type):
 
@@ -192,6 +504,44 @@ class PrakteekTag(_Type):
         _ctx = self._select("id", _args)
         return await _ctx.execute(str)
 
+    async def name(self) -> str:
+        """Returns
+        -------
+        str
+            The `String` scalar type represents textual data, represented as
+            UTF-8 character sequences. The String type is most often used by
+            GraphQL to represent free-form human-readable text.
+
+        Raises
+        ------
+        ExecuteTimeoutError
+            If the time to execute the query exceeds the configured timeout.
+        QueryError
+            If the API returns an error.
+        """
+        _args: list[_Arg] = []
+        _ctx = self._select("name", _args)
+        return await _ctx.execute(str)
+
+    async def value(self) -> str:
+        """Returns
+        -------
+        str
+            The `String` scalar type represents textual data, represented as
+            UTF-8 character sequences. The String type is most often used by
+            GraphQL to represent free-form human-readable text.
+
+        Raises
+        ------
+        ExecuteTimeoutError
+            If the time to execute the query exceeds the configured timeout.
+        QueryError
+            If the API returns an error.
+        """
+        _args: list[_Arg] = []
+        _ctx = self._select("value", _args)
+        return await _ctx.execute(str)
+
 
 def prakteek(ws: Workspace, *, base_image_address: str = 'python:3.15.2', session: _Session | None = None,) -> Prakteek:
     """Parameters
@@ -214,6 +564,9 @@ def prakteek(ws: Workspace, *, base_image_address: str = 'python:3.15.2', sessio
 
 __all__ = [
     "Prakteek",
+    "PrakteekConfig",
+    "PrakteekConfigKeyValue",
+    "PrakteekMetadataKeyValue",
     "PrakteekRule",
     "PrakteekRuleMetadata",
     "PrakteekTag",

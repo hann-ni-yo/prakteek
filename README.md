@@ -62,5 +62,14 @@ dagger check --ty
 ### Example dagger runs
 ```shell
 dagger generate -y
-dagger call prakteek read-rule --directory=practices/cicd/common/license
+
+# prakteek core calls
+dagger call prakteek get-prakteek-config-location
+dagger call prakteek get-prakteek-rule-location
+dagger call prakteek get-rule --directory=practices/cicd/common/license to-str
+dagger call prakteek get-rule --directory=practices/cicd/common/codeowners to-str
+
+# prakteek practices calls
+dagger call -m ./practices/cicd/common/codeowners get-codeowners-config to-str
+dagger call -m ./practices/cicd/common/codeowners get-expected-codeowners-content
 ```

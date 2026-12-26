@@ -1,48 +1,62 @@
-import pytest
-from dagger import QueryError
+import json
+from textwrap import dedent
+
 from dagger_clients.core import Workspace, core
-from dagger_clients.prakteek import prakteek
 
 from com_nyo_prakteek_cicd_common_codeowners import ComNyoPrakteekCicdCommonCodeowners
+from com_nyo_prakteek_cicd_common_codeowners.util.defaults import CodeOwnersRuleDefaults
+
+
+async def test_get_codeowners_config_no_config_file() -> None:
+    codeowners_client = ComNyoPrakteekCicdCommonCodeowners.create(ws=await _get_ws())
+
+    config = await codeowners_client.get_codeowners_config()
+
+    assert config.maintainers == []
+
+
+async def test_get_codeowners_config() -> None:
+    ws = await _ws_with_maintainers_config(maintainers=["science", "bitch"])
+    codeowners_client = ComNyoPrakteekCicdCommonCodeowners.create(ws=ws)
+
+    config = await codeowners_client.get_codeowners_config()
+
+    assert config.maintainers == ["science", "bitch"]
+
+
+async def test_get_expected_codeowners_content_no_maintainers() -> None:
+    codeowners_client = ComNyoPrakteekCicdCommonCodeowners.create(ws=await _get_ws())
+
+    content = await codeowners_client.get_expected_codeowners_content()
+
+    assert content == f"{CodeOwnersRuleDefaults.DEFAULT_CODEOWNERS_HEADER}\n"
+
+
+async def test_get_expected_codeowners_content_() -> None:
+    ws = await _ws_with_maintainers_config(maintainers=["science", "bitch"])
+    codeowners_client = ComNyoPrakteekCicdCommonCodeowners.create(ws=ws)
+
+    content = await codeowners_client.get_expected_codeowners_content()
+
+    assert content == dedent(f"""\
+        {CodeOwnersRuleDefaults.DEFAULT_CODEOWNERS_HEADER}
+        * @science
+        * @bitch
+    """)
 
 
 async def _get_ws() -> Workspace:
     return core().current_workspace()
 
 
-async def test_managed_files() -> None:
-    ws = await _get_ws()
-    prakteek_client = prakteek(ws=ws.with_new_file("CODEOWNERS", "* @jesse-we-gotta-cook"))
-    rule = prakteek_client.get_rule()
-    managed_files = await prakteek_client.get_managed_files(rule=rule)
-    assert len(managed_files) == 1
-    assert await managed_files[0].name() == "CODEOWNERS"
-    assert await managed_files[0].contents() == "* @jesse-we-gotta-cook"
-
-
-async def test_when_codeowners_file_doesnt_exist() -> None:
-    ws = await _get_ws()
-    prakteek_client = prakteek(ws=ws)
-    rule = prakteek_client.get_rule()
-    with pytest.raises(QueryError, match="CODEOWNERS is managed by prakteek and is required to exist"):
-        await prakteek_client.get_managed_files(rule=rule)
-
-
-async def test_when_codeowners_exists_but_is_different_from_expected() -> None:
-    ws = (
-        (await _get_ws())
-        .with_new_file("CODEOWNERS", "* @jesse-we-gotta-cook")
-        .with_new_file(
-            ".prakteek/prakteek-config.json",
-            """
+async def _ws_with_maintainers_config(maintainers: list[str]) -> Workspace:
+    return (await _get_ws()).with_new_file(
+        ".prakteek/prakteek-config.json",
+        json.dumps(
             {
-                "maintainers": "science-bitch"
+                "com.nyo.prakteek.cicd.common.codeowners": {
+                    "maintainers": ", ".join(maintainers),
+                }
             }
-            """,
-        )
+        ),
     )
-
-    codeowners_module = ComNyoPrakteekCicdCommonCodeowners(ws=ws)
-
-    with pytest.raises(ValueError, match="CODEOWNERS content doesn't match expected content*"):
-        await codeowners_module.check()

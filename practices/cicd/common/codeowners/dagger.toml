@@ -7,7 +7,7 @@ module = "python-sdk"
 [sdks.python.scopes."."]
 is-module = true
 name = "com-nyo-prakteek-cicd-common-codeowners"
-clients = ["https://github.com/hann-ni-yo/prakteek"]
+clients = ["https://github.com/hann-ni-yo/prakteek@0.1.0"]
 
 [modules.pytest]
 source = "dagger.io/python/pytest"
