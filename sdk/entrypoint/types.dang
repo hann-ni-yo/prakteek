@@ -3,12 +3,26 @@
 type ModuleTypes {
   pub all: [TypeDef!]! {
     [
-      typeDef.withObject("PrakteekConfigKeyValue"),
-      typeDef.withObject("PrakteekConfig"),
-      typeDef.withObject("PrakteekTag"),
-      typeDef.withObject("PrakteekMetadataKeyValue"),
-      typeDef.withObject("PrakteekRuleMetadata"),
+      typeDef.withObject("PrakteekConfigKeyValue")
+        .withField("key", typeDef.withKind(TypeDefKind.STRING_KIND))
+        .withField("value", typeDef.withKind(TypeDefKind.STRING_KIND)),
+      typeDef.withObject("PrakteekConfig")
+        .withField("vals", typeDef.withListOf(typeDef.withObject("PrakteekConfigKeyValue"))),
+      typeDef.withObject("PrakteekTag")
+        .withField("name", typeDef.withKind(TypeDefKind.STRING_KIND))
+        .withField("value", typeDef.withKind(TypeDefKind.STRING_KIND)),
+      typeDef.withObject("PrakteekMetadataKeyValue")
+        .withField("key", typeDef.withKind(TypeDefKind.STRING_KIND))
+        .withField("value", typeDef.withKind(TypeDefKind.STRING_KIND)),
+      typeDef.withObject("PrakteekRuleMetadata")
+        .withField("metadata", typeDef.withListOf(typeDef.withObject("PrakteekMetadataKeyValue"))),
       typeDef.withObject("PrakteekRule")
+        .withField("name", typeDef.withKind(TypeDefKind.STRING_KIND))
+        .withField("description", typeDef.withKind(TypeDefKind.STRING_KIND))
+        .withField("tags", typeDef.withListOf(typeDef.withObject("PrakteekTag")))
+        .withField("depends_on", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)))
+        .withField("managed_files", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)))
+        .withField("metadata", typeDef.withObject("PrakteekRuleMetadata"))
         .withFunction(
           function("to_str", typeDef.withKind(TypeDefKind.STRING_KIND))
         ),
