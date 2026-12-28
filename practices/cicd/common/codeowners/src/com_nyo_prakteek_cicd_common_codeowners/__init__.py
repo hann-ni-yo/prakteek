@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from dagger import check, function, object_type
-from dagger_clients.core import Directory, File, Workspace, core
+from dagger_clients.core import Changeset, Directory, File, Workspace, core
 from dagger_clients.prakteek import PrakteekConfigKeyValue, PrakteekRule, prakteek
 
 from com_nyo_prakteek_cicd_common_codeowners.domain.codeowners_config import CodeownersConfig
@@ -33,6 +33,11 @@ class ComNyoPrakteekCicdCommonCodeowners:
 
         if current_content != expected_content:
             raise ValueError(f"CODEOWNERS content doesn't match expected content, should be: \n{expected_content}")
+
+    @function
+    async def fix(self) -> Changeset:
+        expected_content = await self.get_expected_codeowners_content()
+        return self.ws.with_new_file("CODEOWNERS", expected_content).changes()
 
     @function
     async def get_codeowners_config(self) -> CodeownersConfig:

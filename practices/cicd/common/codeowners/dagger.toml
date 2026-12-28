@@ -13,7 +13,7 @@ clients = ["https://github.com/hann-ni-yo/prakteek@0.1.0"]
 source = "dagger.io/python/pytest"
 
 [modules.pytest.settings]
-base = "ghcr.io/astral-sh/uv:python3.15-trixie-slim"
+base = "ghcr.io/astral-sh/uv:python3.15-trixie"
 
 [modules.ruff]
 source = "dagger.io/python/ruff"
@@ -21,8 +21,8 @@ source = "dagger.io/python/ruff"
 [modules.ty]
 source = "dagger.io/python/ty"
 
-[modules.ty.settings]
-base = "ghcr.io/astral-sh/uv:python3.15-trixie-slim"
-
 [modules.com-nyo-prakteek-cicd-common-codeowners]
 source = "."
+
+[modules.ty.settings]
+base = "ghcr.io/astral-sh/uv:python3.15-trixie"
