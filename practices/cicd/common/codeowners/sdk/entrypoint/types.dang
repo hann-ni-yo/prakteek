@@ -13,6 +13,9 @@ type ModuleTypes {
             .withCheck
         )
         .withFunction(
+          function("fix", typeDef.withObject("Changeset"))
+        )
+        .withFunction(
           function("get_codeowners_config", typeDef.withObject("CodeownersConfig"))
         )
         .withFunction(

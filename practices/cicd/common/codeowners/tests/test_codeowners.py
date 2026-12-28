@@ -32,7 +32,7 @@ async def test_get_expected_codeowners_content_no_maintainers() -> None:
     assert content == f"{CodeOwnersRuleDefaults.DEFAULT_CODEOWNERS_HEADER}\n"
 
 
-async def test_get_expected_codeowners_content_() -> None:
+async def test_get_expected_codeowners_content() -> None:
     ws = await _ws_with_maintainers_config(maintainers=["science", "bitch"])
     codeowners_client = ComNyoPrakteekCicdCommonCodeowners.create(ws=ws)
 
@@ -45,8 +45,39 @@ async def test_get_expected_codeowners_content_() -> None:
     """)
 
 
+async def test_fix_no_changes() -> None:
+    ws = (await _ws_with_maintainers_config(maintainers=["gus", "fring"])).with_new_file(
+        path="CODEOWNERS",
+        contents=dedent(f"""\
+            {CodeOwnersRuleDefaults.DEFAULT_CODEOWNERS_HEADER}
+            * @gus
+            * @fring
+        """),
+    )
+    codeowners_client = ComNyoPrakteekCicdCommonCodeowners.create(ws=ws)
+
+    changes = await codeowners_client.fix()
+
+    assert await changes.filter(include=["CODEOWNERS"]).modified_paths() == []
+
+
+async def test_fix() -> None:
+    ws = await _ws_with_maintainers_config(maintainers=["gus", "fring"])
+    codeowners_client = ComNyoPrakteekCicdCommonCodeowners.create(ws=ws)
+
+    changes = await codeowners_client.fix()
+    content = await changes.after().file("CODEOWNERS").contents()
+
+    assert await changes.filter(include=["CODEOWNERS"]).added_paths() == ["CODEOWNERS"]
+    assert content == dedent(f"""\
+        {CodeOwnersRuleDefaults.DEFAULT_CODEOWNERS_HEADER}
+        * @gus
+        * @fring
+    """)
+
+
 async def _get_ws() -> Workspace:
-    return core().current_workspace()
+    return core().directory().as_workspace()
 
 
 async def _ws_with_maintainers_config(maintainers: list[str]) -> Workspace:
