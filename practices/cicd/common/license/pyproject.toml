@@ -1,0 +1,47 @@
+[project]
+name = "com-nyo-prakteek-cicd-common-license"
+version = "0.1.0"
+requires-python = "==3.15.2"
+dependencies = [
+    "dagger-io==1.0.0",
+    "dagger-clients-core==1.0.0",
+    "dagger-clients-prakteek",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==2.0.0a1",
+    "ruff==0.17.8",
+    "ty==1.5.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.8.4,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+preview-features = ["centralized-project-envs"]
+
+[tool.uv.workspace]
+members = ["clients/prakteek"]
+
+[tool.uv.sources]
+dagger-clients-prakteek = { workspace = true }
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+asyncio_default_test_loop_scope = "session"
+
+[tool.ruff]
+exclude = [
+    "venv",
+    "sdk",
+]
+
+line-length = 240
+indent-width = 4
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["dagger.field"]
