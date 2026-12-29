@@ -1,0 +1,25 @@
+[sdks.python]
+module = "python-sdk"
+
+[modules.python-sdk]
+source = "github.com/dagger/python-sdk"
+
+[modules.pytest]
+source = "dagger.io/python/pytest"
+
+[modules.pytest.settings]
+base = "ghcr.io/astral-sh/uv:python3.15-trixie"
+
+[modules.ruff]
+source = "dagger.io/python/ruff"
+
+[modules.ty]
+source = "dagger.io/python/ty"
+
+[modules.ty.settings]
+base = "ghcr.io/astral-sh/uv:python3.15-trixie"
+
+[sdks.python.scopes."."]
+clients = ["https://github.com/hann-ni-yo/prakteek@0.1.0"]
+is-module = true
+name = "com-nyo-prakteek-cicd-common-license"
