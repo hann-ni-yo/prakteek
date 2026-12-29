@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from pathlib import Path
 
 from dagger import check, function, object_type
 from dagger_clients.core import Changeset, Directory, File, Workspace, core
@@ -18,10 +17,14 @@ class ComNyoPrakteekCicdCommonCodeowners:
     module_dir: Directory
 
     @classmethod
-    def create(cls, ws: Workspace) -> ComNyoPrakteekCicdCommonCodeowners:
+    def create(
+        cls,
+        ws: Workspace,
+        module_dir: Directory | None = None,
+    ) -> ComNyoPrakteekCicdCommonCodeowners:
         return cls(
             ws=ws,
-            module_dir=cls._get_module_dir(),
+            module_dir=module_dir if module_dir is not None else cls._get_module_dir(),
         )
 
     @function
@@ -69,10 +72,7 @@ class ComNyoPrakteekCicdCommonCodeowners:
 
     @staticmethod
     def _get_module_dir() -> Directory:
-        module_path = f"{Path(__file__).resolve().parents[2]}/.prakteek"
-        host_dir = core().host().directory(module_path)
-        module_dir = core().directory().with_directory(".prakteek/", host_dir)
-        return module_dir
+        return core().current_module().source()
 
     @staticmethod
     async def _parse_maintainers(vals: list[PrakteekConfigKeyValue]) -> list[str]:
