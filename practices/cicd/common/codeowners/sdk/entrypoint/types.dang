@@ -16,7 +16,7 @@ type ModuleTypes {
           function("fix", typeDef.withObject("Changeset"))
         )
         .withFunction(
-          function("get_codeowners_config", typeDef.withObject("CodeownersConfig"))
+          function("get_config", typeDef.withObject("CodeownersConfig"))
         )
         .withFunction(
           function("get_expected_codeowners_content", typeDef.withKind(TypeDefKind.STRING_KIND))
@@ -24,6 +24,7 @@ type ModuleTypes {
         .withConstructor(
           function("", typeDef.withObject("ComNyoPrakteekCicdCommonCodeowners"))
             .withArg("ws", typeDef.withObject("Workspace"), description: "A Dagger workspace detected from the current working directory or\nconstructed from a Directory.")
+            .withArg("module_dir", typeDef.withOptional(true).withObject("Directory").withOptional(true), defaultValue: ("null" :: Dagger.JSON!))
         ),
     ]
   }

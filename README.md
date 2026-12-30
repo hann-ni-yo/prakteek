@@ -70,8 +70,10 @@ dagger call prakteek get-rule --directory=practices/cicd/common/license to-str
 dagger call prakteek get-rule --directory=practices/cicd/common/codeowners to-str
 
 # prakteek practices calls
-dagger call -m ./practices/cicd/common/codeowners get-codeowners-config to-str
+dagger call -m ./practices/cicd/common/codeowners get-config to-str
 dagger call -m ./practices/cicd/common/codeowners get-expected-codeowners-content
 dagger call -m ./practices/cicd/common/codeowners fix 
 dagger call -m ./practices/cicd/common/codeowners check 
+
+dagger call -m ./practices/cicd/common/license get-config to-str
 ```

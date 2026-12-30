@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from dagger import check, function, object_type
+from dagger import QueryError, check, function, object_type
 from dagger_clients.core import Directory, File, Workspace, core
 from dagger_clients.prakteek import PrakteekConfigKeyValue, PrakteekRule, prakteek
 
@@ -28,12 +28,10 @@ class ComNyoPrakteekCicdCommonLicense:
         )
 
     @function
-    async def get_license_config(self) -> LicenseConfig:
+    async def get_config(self) -> LicenseConfig:
         rule = await self._get_rule()
         config = prakteek(ws=self.ws).get_prakteek_rule_config(rule=rule)
-        return LicenseConfig(
-            license=await self._parse_license(vals=await config.vals()),
-        )
+        return await self._parse_license(vals=await config.vals())
 
     @check
     @function
@@ -44,17 +42,35 @@ class ComNyoPrakteekCicdCommonLicense:
     def _get_module_dir() -> Directory:
         return core().current_module().source()
 
-    @staticmethod
-    async def _parse_license(vals: list[PrakteekConfigKeyValue]) -> str:
-        if not vals:
-            return LicenseDefaults.DEFAULT_LICENSE
+    async def _parse_license(self, vals: list[PrakteekConfigKeyValue]) -> LicenseConfig:
+        vals_as_dict = await self._to_dict(vals)
+        return LicenseConfig(
+            license=self._parse_license_str(vals_as_dict=vals_as_dict),
+            license_holder=vals_as_dict.get("license_holder", await self._attempt_to_determine_git_user()),
+            license_year=vals_as_dict.get("license_year", LicenseDefaults.DEFAULT_LICENSE_YEAR),
+        )
 
+    @staticmethod
+    def _parse_license_str(vals_as_dict: dict[str, str]) -> str:
+        raw_license = vals_as_dict.get("license", LicenseDefaults.DEFAULT_LICENSE)
+        if raw_license not in AvailableLicenses:
+            raise ValueError(f"Configured {raw_license} is not valid, supported licenses are: {', '.join(l.value for l in AvailableLicenses)}")
+        return raw_license
+
+    async def _attempt_to_determine_git_user(self) -> str:
+        try:
+            return await self.ws.git().head().target_commit().author_name()
+        except QueryError:
+            return ""
+
+    @staticmethod
+    async def _to_dict(vals: list[PrakteekConfigKeyValue]) -> dict[str, str]:
+        if not vals:
+            return {}
+        vals_as_dict = {}
         for val in vals:
-            if await val.key() == "licence_value":
-                licence_value = await val.value()
-                if not licence_value in AvailableLicenses:
-                    raise ValueError(f"Invalid {licence_value} license type, supported are: {', '.join(l.value for l in AvailableLicenses)}.")
-        return LicenseDefaults.DEFAULT_LICENSE
+            vals_as_dict[await val.key()] = await val.value()
+        return vals_as_dict
 
     async def _get_rule(self) -> PrakteekRule:
         prakteek_client = prakteek(ws=self.module_dir.as_workspace())

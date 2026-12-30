@@ -8,19 +8,19 @@ from com_nyo_prakteek_cicd_common_codeowners import ComNyoPrakteekCicdCommonCode
 from com_nyo_prakteek_cicd_common_codeowners.util.defaults import CodeOwnersRuleDefaults
 
 
-async def test_get_codeowners_config_no_config_file() -> None:
+async def test_get_config_no_config_file() -> None:
     codeowners_client = _create_codeowners_client(ws=await _get_ws())
 
-    config = await codeowners_client.get_codeowners_config()
+    config = await codeowners_client.get_config()
 
     assert config.maintainers == []
 
 
-async def test_get_codeowners_config() -> None:
+async def test_get_config() -> None:
     ws = await _ws_with_maintainers_config(maintainers=["science", "bitch"])
     codeowners_client = _create_codeowners_client(ws=ws)
 
-    config = await codeowners_client.get_codeowners_config()
+    config = await codeowners_client.get_config()
 
     assert config.maintainers == ["science", "bitch"]
 
