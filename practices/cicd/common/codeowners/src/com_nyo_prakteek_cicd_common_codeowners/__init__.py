@@ -43,7 +43,7 @@ class ComNyoPrakteekCicdCommonCodeowners:
         return self.ws.with_new_file("CODEOWNERS", expected_content).changes()
 
     @function
-    async def get_codeowners_config(self) -> CodeownersConfig:
+    async def get_config(self) -> CodeownersConfig:
         rule = await self._get_rule()
         config = prakteek(ws=self.ws).get_prakteek_rule_config(rule=rule)
         raw_config_values = await config.vals()
@@ -51,7 +51,7 @@ class ComNyoPrakteekCicdCommonCodeowners:
 
     @function
     async def get_expected_codeowners_content(self) -> str:
-        config = await self.get_codeowners_config()
+        config = await self.get_config()
         maintainers = config.maintainers
 
         lines = [

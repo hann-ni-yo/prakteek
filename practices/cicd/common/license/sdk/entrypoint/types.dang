@@ -13,11 +13,12 @@ type ModuleTypes {
             .withCheck
         )
         .withFunction(
-          function("get_license_config", typeDef.withObject("LicenseConfig"))
+          function("get_config", typeDef.withObject("LicenseConfig"))
         )
         .withConstructor(
           function("", typeDef.withObject("ComNyoPrakteekCicdCommonLicense"))
             .withArg("ws", typeDef.withObject("Workspace"), description: "A Dagger workspace detected from the current working directory or\nconstructed from a Directory.")
+            .withArg("module_dir", typeDef.withOptional(true).withObject("Directory").withOptional(true), defaultValue: ("null" :: Dagger.JSON!))
         ),
     ]
   }
