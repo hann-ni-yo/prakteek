@@ -41,8 +41,7 @@ async def test_get_expected_codeowners_content() -> None:
 
     assert content == dedent(f"""\
         {CodeOwnersRuleDefaults.DEFAULT_CODEOWNERS_HEADER}
-        * @science
-        * @bitch
+        * @science @bitch
     """)
 
 
@@ -51,8 +50,7 @@ async def test_fix_no_changes() -> None:
         path="CODEOWNERS",
         contents=dedent(f"""\
             {CodeOwnersRuleDefaults.DEFAULT_CODEOWNERS_HEADER}
-            * @gus
-            * @fring
+            * @gus @fring
         """),
     )
     codeowners_client = _create_codeowners_client(ws=ws)
@@ -72,8 +70,7 @@ async def test_fix() -> None:
     assert await changes.filter(include=["CODEOWNERS"]).added_paths() == ["CODEOWNERS"]
     assert content == dedent(f"""\
         {CodeOwnersRuleDefaults.DEFAULT_CODEOWNERS_HEADER}
-        * @gus
-        * @fring
+        * @gus @fring
     """)
 
 

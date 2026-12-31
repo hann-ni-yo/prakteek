@@ -54,10 +54,10 @@ class ComNyoPrakteekCicdCommonCodeowners:
         config = await self.get_config()
         maintainers = config.maintainers
 
-        lines = [
-            f"{CodeOwnersRuleDefaults.DEFAULT_CODEOWNERS_HEADER}",
-            *(f"* @{m.lstrip('@')}" for m in maintainers),
-        ]
+        lines = [CodeOwnersRuleDefaults.DEFAULT_CODEOWNERS_HEADER]
+        if maintainers:
+            owners = " ".join(f"@{maintainer.lstrip('@')}" for maintainer in maintainers)
+            lines.append(f"* {owners}")
 
         return "\n".join(lines) + "\n"
 
